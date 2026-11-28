@@ -1,0 +1,302 @@
+# FireBall spawn
+Is an behavour pack that modificate the code of the fireballs to add the /summon fireball and the /summon dragon_fireball!!!
+# Original code
+The code of the mojang is for the fireball:
+
+```json
+{
+  "format_version": "1.26.60",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:fireball",
+      "is_summonable": false,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "fireball"
+        ]
+      },
+      "minecraft:collision_box": {
+        "height": 1.0,
+        "width": 1.0
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "middle",
+        "gravity": 0.0,
+        "catch_fire": false,
+        "spread_fire": false,
+        "inertia": 1,
+        "liquid_inertia": 1,
+        "on_hit": {
+          "definition_event": {
+            "affect_projectile": true,
+            "event_trigger": {
+              "event": "minecraft:explode",
+              "target": "self"
+            }
+          },
+          "impact_damage": {
+            "apply_knockback_to_blocking_targets": true,
+            "damage": {
+              "min": 6,
+              "max": 6
+            },
+            "knockback": false
+          }
+        },
+        "offset": [0, -1.5, 0],
+        "power": 1.6,
+        "reflect_on_hurt": true,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "isolated_physics": false
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {}
+    },
+    "component_groups": {
+      "minecraft:exploding": {
+        "minecraft:explode": {
+          "causes_fire": true,
+          "fire_affected_by_griefing": true,
+          "fuse_lit": true,
+          "power": 1,
+          "destroy_affected_by_griefing": true,
+          "fuse_length": 0
+        }
+      }
+    },
+    "events": {
+      "minecraft:explode": {
+        "add": {
+          "component_groups": ["minecraft:exploding"]
+        }
+      }
+    }
+  }
+}
+```
+And the code to the dragon fireballs is:
+
+```json
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:dragon_fireball",
+      "is_summonable": false,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "dragon_fireball"
+        ]
+      },
+      "minecraft:collision_box": {
+        "height": 0.31,
+        "width": 0.31
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "middle",
+        "gravity": 0.0,
+        "reflect_on_hurt": true,
+        "hit_sound": "explode",
+        "power": 1.3,
+        "inertia": 1,
+        "on_hit": {
+          "remove_on_hit": {},
+          "spawn_aoe_cloud": {
+            "affect_owner": false,
+            "duration": 120,
+            "particle": "dragonbreath",
+            "potion": 23,
+            "reapplication_delay": 20,
+            "radius": 6.0,
+            "radius_on_use": 0
+          }
+        },
+        "offset": [0, 0.5, 0],
+        "uncertainty_base": 10.0,
+        "isolated_physics": false
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {}
+    },
+    "events": null
+  }
+}
+```
+# Modificated code
+But now for the fireball is:
+```json
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:fireball",
+      "is_summonable": true,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 1.0,
+        "width": 1.0
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": 2,
+        "gravity": 0.0,
+        "catch_fire": true,
+        "inertia": 1,
+        "liquid_inertia": 1,
+        "on_hit": {
+          "definition_event": {
+            "affect_projectile": true,
+            "event_trigger": {
+              "event": "minecraft:explode",
+              "target": "self"
+            }
+          },
+          "impact_damage": {
+            "apply_knockback_to_blocking_targets": true,
+            "damage": 6,
+            "knockback": false,
+            "semi_random_diff_damage": false
+          }
+        },
+        "offset": [
+          0,
+          -1.5,
+          0
+        ],
+        "power": 1.6,
+        "reflect_on_hurt": true,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      }
+    },
+    "component_groups": {
+      "minecraft:exploding": {
+        "minecraft:explode": {
+          "causes_fire": true,
+          "fire_affected_by_griefing": true,
+          "fuse_lit": true,
+          "power": 1,
+          "destroy_affected_by_griefing": true,
+          "fuse_length": 0
+        }
+      }
+    },
+    "events": {
+      "minecraft:explode": {
+        "add": {
+          "component_groups": [
+            "minecraft:exploding"
+          ]
+        }
+      }
+    }
+  }
+}
+```
+And for the dragon fireball is
+```json
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:dragon_fireball",
+      "is_summonable": true,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.31,
+        "width": 0.31
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80.0,
+          "use_motion_prediction_hints": true
+        }
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": 2,
+        "gravity": 0.0,
+        "reflect_on_hurt": true,
+        "hit_sound": "explode",
+        "power": 1.3,
+        "inertia": 1,
+        "on_hit": {
+          "impact_damage": null,
+          "remove_on_hit": {},
+          "spawn_aoe_cloud": {
+            "affect_owner": false,
+            "color": [
+              220,
+              0,
+              239
+            ],
+            "duration": 120,
+            "particle": "dragonbreath",
+            "potion": 23,
+            "reapplication_delay": 20,
+            "radius": 6.0,
+            "radius_on_use": 0
+          }
+        },
+        "offset": [
+          0,
+          0.5,
+          0
+        ],
+        "semi_random_diff_damage": true,
+        "uncertainty_base": 10.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      }
+    },
+    "events": null
+  }
+}
+```
