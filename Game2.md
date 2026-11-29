@@ -2,6 +2,7 @@
 The game2 is an game, that ave some easter eggs!!!
 # Choices and commands
 ![matrix](https://tse4.mm.bing.net/th/id/OIP.dGpWld2KfhV7iDg15j4zcgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3&adlt=strict)
+
 The commands are:
 * 1 to go to the village
 * 2 to fight
