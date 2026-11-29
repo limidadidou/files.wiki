@@ -144,3 +144,27 @@ end
 
 return Mod
 ```
+## Exemplo D: Mod com particulas
+Este mod cria particulas e arvores muito grandes:
+```lua
+local Mod={}
+function Mod.init(jogo)
+    jogo.player.speed=400
+    table.insert(jogo.trees, {
+        x = 480,
+        y = 300,
+        s = 150, -- Tamanho/escala
+        phase = 2.0
+    })
+    for i = 1, 20 do
+        table.insert(jogo.particles, {
+            x = math.random(0, 960),
+            y = math.random(0, 600),
+            r = math.random(50, 5), -- Partículas um pouco maiores e mais brilhantes
+            phase = math.random() * 6
+        })
+    end
+    print("Mod Addded!!!")
+end
+return Mod
+```
