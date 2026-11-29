@@ -168,3 +168,8 @@ function Mod.init(jogo)
 end
 return Mod
 ```
+# 🚀 4. Como Instalar e Testar o teu Mod
+1. Cria um ficheiro de texto na pasta `%appdata%\LOVE\lovefloresta`.
+2. Renomeia-o `mods.lua`.
+3. Cola o código do teu mod lá dentro e guarda o ficheiro.
+4. Executa o jogo através da linha de comandos (`lovec lovefloresta.love` ou `love lovefloresta.love` ou arrastando a pasta para o atalho do LÖVE).
