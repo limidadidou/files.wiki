@@ -61,6 +61,37 @@ Através da tabela `gameData` que o main.lua envia, tens acesso direto a todos o
 | `jogo.state` | Estado atual do jogo (won, time, quiz, creator). | `jogo.state.time = 0` |
 | `jogo.settings` | Resolução do jogo (width, height). | Largura: `jogo.settings.width` |
 | `jogo.love` | Acesso direto às APIs do motor LÖVE 2D. | `jogo.love.audio.newSource(...)` numa tabela |
+# ⚡ Guia de Eventos do Sistema de Mods (Floresta Mágica)
+
+O sistema de modding da *Floresta Mágica* utiliza ganchos (*hooks*) de ciclo de vida e eventos em Lua para permitir que o ficheiro `mods.lua` interaja em tempo real com o motor do jogo. 
+
+Esta referência explica os três principais eventos disponíveis para os criadores de mods.
+
+---
+
+## 1. `Mod.init(gameData)`
+* **Quando é executado:** Uma única vez, exatamente no momento em que o jogo arranca e o mod é carregado com sucesso.
+* **O que recebe:** A tabela global `gameData`, que contém todas as referências cruciais do jogo (jogador, árvores, guardiões, quizzes, definições e APIs do LÖVE).
+* **Para que serve:** 
+  * Inicializar variáveis globais do mod.
+  * Modificar parâmetros iniciais do jogo (ex: velocidade do jogador, estatísticas).
+  * Injetar novos elementos estáticos no mundo (ex: adicionar árvores, guardiões ou partículas iniciais).
+
+```lua
+function Mod.init(gameData)
+    jogo = gameData
+    jogo.player.speed = 250 -- Altera a velocidade inicial
+    print("Mod inicializado com sucesso!")
+end
+```
+## 2. `Mod.update(dt)`
+* Quando é executado: Continousamente, a cada frame do jogo (geralmente 60 vezes por segundo).
+* O que recebe: O parâmetro dt (delta time), que representa o tempo em segundos decorrido desde o último frame.
+ * Para que serve:
+ * Criar lógicas dinâmicas em tempo real (ex: temporizadores, contadores de tempo de jogo).
+ * Gerir físicas personalizadas, áreas de colisão, campos de força ou armadilhas magnéticas.
+ * Spawners automáticos que geram entidades ou partículas de forma contínua com base no tempo.
+
 # 💡 3. Exemplos Práticos de Mods
 ## Exemplo A: Mod de Super Velocidade e Nova Árvore
 Este mod altera a velocidade do jogador para `300` e coloca uma árvore gigante no centro do mapa:
@@ -165,6 +196,21 @@ function Mod.init(jogo)
         })
     end
     print("Mod Addded!!!")
+end
+return Mod
+```
+## Exemplo E: Mod com campo de repulsão magnético de repulsão
+Este mod cria um campo de repulsão magnética:
+```lua
+local Mod = {}
+local jogo = nil
+function Mod.update(dt)
+    -- Se o jogador se aproximar demasiado de uma coordenada secreta (ex: x=500, y=300)
+    local distancia = math.sqrt((jogo.player.x - 500)^2 + (jogo.player.y - 300)^2)
+    if distancia < 100 then
+        -- Repelir o jogador (Efeito de campo de força)
+        jogo.player.x = jogo.player.x + 2
+    end
 end
 return Mod
 ```
