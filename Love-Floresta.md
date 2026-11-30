@@ -87,16 +87,16 @@ end
 ## 2. `Mod.update(dt)`
 * Quando é executado: Continousamente, a cada frame do jogo (geralmente 60 vezes por segundo).
 * O que recebe: O parâmetro dt (delta time), que representa o tempo em segundos decorrido desde o último frame.
- * Para que serve:
- * Criar lógicas dinâmicas em tempo real (ex: temporizadores, contadores de tempo de jogo).
- * Gerir físicas personalizadas, áreas de colisão, campos de força ou armadilhas magnéticas.
- * Spawners automáticos que geram entidades ou partículas de forma contínua com base no tempo.
+* Para que serve:
+  * Criar lógicas dinâmicas em tempo real (ex: temporizadores, contadores de tempo de jogo).
+  * Gerir físicas personalizadas, áreas de colisão, campos de força ou armadilhas magnéticas.
+  * Spawners automáticos que geram entidades ou partículas de forma contínua com base no tempo.
 ## 3. `Mod.keypressed(key)`
 * Quando é executado: Assincronamente, disparado sempre que o jogador prime uma tecla física no teclado.
 * O que recebe: Uma string contendo o nome da tecla pressionada (ex: `"p"`, `"space"`, `"escape"`)
 * Para que serve:
- * Capturar atalhos e comandos criados pelo mod (ex: carregar numa tecla para ativar um superpoder, tocar um som digital ou abrir menus personalizados).
- * Detetar interações baseadas em eventos de input do utilizador.
+  * Capturar atalhos e comandos criados pelo mod (ex: carregar numa tecla para ativar um superpoder, tocar um som digital ou abrir menus personalizados).
+  * Detetar interações baseadas em eventos de input do utilizador.
 # 💡 3. Exemplos Práticos de Mods
 ## Exemplo A: Mod de Super Velocidade e Nova Árvore
 Este mod altera a velocidade do jogador para `300` e coloca uma árvore gigante no centro do mapa:
