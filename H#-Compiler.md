@@ -13,6 +13,7 @@ O H# tem varios comandos:
 * msgbox para dizer uma mensagem numa caixa de diálogo com o comando do vbs
 * inputbox para fazer uma pergunta numa caixa de diálogo com o comando do vbs
 * jogar para jogar um ficheiro de audio
+* limpar para limpar a consola
 * E por fim, path para obter o caminho
 # Condições e variaveis
 Para guardar um valor na memoria, usa se nomedovalor=valor (tipo caminho=path (porque qualquer coisa que retorne um valor é preciso guardar numa variavél para usalo) )
